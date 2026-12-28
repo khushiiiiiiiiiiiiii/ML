@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile and study preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "focusMinutes": { "type": "number" },
+        "completedQuizCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "focusMinutes", "completedQuizCount", "createdAt", "updatedAt"]
+    },
+    "TopicProgress": {
+      "title": "TopicProgress",
+      "description": "Tracks whether a specific curriculum subtopic is checked off by the student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unitId": { "type": "string", "enum": ["unit-1", "unit-2", "unit-3", "unit-4"] },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "unitId", "topicId", "completed", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Uploaded study page or note summary analyzed by the AI teaching companion.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sourceType": { "type": "string", "enum": ["image", "pdf", "text", "markdown"] },
+        "unitId": { "type": "string", "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "general"] },
+        "rawText": { "type": "string", "maxLength": 12000 },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "keyPoints": { "type": "array" },
+        "formulas": { "type": "array" },
+        "examTraps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "fileName", "sourceType", "unitId", "rawText", "summary", "keyPoints", "formulas", "examTraps", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed practice quiz result and score summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unitId": { "type": "string", "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "mixed", "notes"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "difficulty": { "type": "string", "enum": ["foundations", "exam", "master"] },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "unitId", "title", "difficulty", "score", "totalQuestions", "createdAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Student active-recall flashcard with mastery level.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unitId": { "type": "string", "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "notes"] },
+        "front": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "back": { "type": "string", "minLength": 1, "maxLength": 1600 },
+        "mastery": { "type": "string", "enum": ["new", "review", "mastered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "unitId", "front", "back", "mastery", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Saved AI tutor conversation metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "unitId": { "type": "string", "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "general"] },
+        "lastPreview": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "unitId", "lastPreview", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a student AI tutor session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "sessionId", "role", "content", "attachmentName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private student profile and aggregate study counters."
+    },
+    "/users/{userId}/progress/{topicId}": {
+      "schema": { "$ref": "TopicProgress" },
+      "description": "Per-topic completion checkboxes owned by the student."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "StudyNote" },
+      "description": "Uploaded study notes and AI-extracted summaries owned by the student."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "QuizAttempt" },
+      "description": "Immutable quiz attempt score logs owned by the student."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "Flashcard" },
+      "description": "Custom and AI-generated flashcards owned by the student."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "ChatSession" },
+      "description": "AI tutor thread metadata owned by the student."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "AI tutor conversation messages owned by the student."
+    }
+  }
+}

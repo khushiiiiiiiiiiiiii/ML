@@ -1,0 +1,6 @@
+{
+  "name": "Limitless ML",
+  "description": "Gojo Satoru-themed Advanced Machine Learning study platform covering Algorithms, Evaluation & Tuning, Data Processing, Feature Selection, Time-Series, and Interactive Dashboards with an AI Teaching Companion, note uploads, practice quizzes, flashcards, and KaTeX formula sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
